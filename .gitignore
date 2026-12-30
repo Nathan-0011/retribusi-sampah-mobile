@@ -1,0 +1,65 @@
+# Flutter / Dart
+**/build/
+**/.dart_tool/
+**/.pub-cache/
+**/.pub/
+**/*.g.dart
+**/*.freezed.dart
+**/*.mocks.dart
+
+# Android
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+**/android/app/google-services.json
+**/*.jks
+**/*.keystore
+
+# iOS
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework/
+**/ios/Flutter/Flutter.podspec
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/*.ipa
+**/*.dSYM.zip
+**/*.dSYM
+
+# macOS
+**/macos/Flutter/GeneratedPluginRegistrant.swift
+**/macos/Pods/
+
+# Web
+**/web/flutter_service_worker.js
+
+# VS Code
+.vscode/settings.json
+# launch.json sengaja di-track agar konfigurasi run/debug bisa dipakai seluruh tim
+
+# IDE
+**/.idea/
+**/*.iml
+
+# GitHub tokens (jangan commit)
+.github-token
+**/.github-token
+scripts/.github-token
+
+# Env & secrets
+**/.env
+**/.env.*
+!**/.env.example
+# Izinkan env template bersama tim (tidak mengandung secret)
+!.env.staging
+!.env.production
+# Izinkan env lokal (hanya berisi localhost/emulator URL — bukan secret)
+!apps/**/.env.web
+!apps/**/.env.local
+**/google-services.json
+**/GoogleService-Info.plist
+
+# Logs
+**/*.log
+
+# Generated coverage
+**/coverage/

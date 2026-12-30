@@ -1,0 +1,88 @@
+name: pajak_retribusi_mobile
+
+packages:
+  - packages/**
+  - apps/**
+
+command:
+  bootstrap:
+    hooks:
+      # Opsional: Jika bootstrap terasa terlalu lama, baris ini bisa di-comment (#)
+      post: melos run build_runner --no-select
+
+scripts:
+  # --- Script Maintenance ---
+  analyze:
+    run: melos exec -- flutter analyze
+    description: Analyze semua packages dan apps
+
+  test:
+    run: melos exec -- flutter test
+    description: Test semua packages dan apps
+
+  clean:
+    run: melos exec -- flutter clean
+    description: Clean semua packages dan apps
+
+  get:
+    run: melos exec -- flutter pub get
+    description: flutter pub get semua packages dan apps
+
+  # --- Script Code Generation (VERSI SEHAT) ---
+  build_runner:
+    # --concurrency=1: Menjalankan satu-satu supaya tidak kena 'Startup Lock'
+    # --depends-on="build_runner": Hanya jalan di package yang ada library build_runner-nya
+    run: melos exec --concurrency=1 --depends-on="build_runner" -- "dart run build_runner build --delete-conflicting-outputs"
+    description: "Generate code hanya untuk package yang membutuhkan"
+
+  # --- Script Per App ---
+  run:retribusi:
+    run: cd apps/app_retribusi && flutter run --dart-define-from-file=../../.env.${ENV:-staging}
+    description: Jalankan app wajib retribusi (masyarakat)
+
+  run:retribusi:device:
+    run: cd apps/app_retribusi && flutter run --dart-define-from-file=$(pwd)/.env.device
+    description: Jalankan app wajib retribusi di HP fisik
+
+  run:pasar:
+    run: cd apps/app_pasar && flutter run -d chrome --dart-define-from-file=$(pwd)/.env.web
+    description: Jalankan app petugas pasar di Chrome (local backend localhost:18088)
+
+  run:pasar:android:
+    run: cd apps/app_pasar && flutter run --dart-define-from-file=$(pwd)/.env.local
+    description: Jalankan app petugas pasar di Android emulator
+
+  run:pasar:device:
+    run: cd apps/app_pasar && flutter run --dart-define-from-file=$(pwd)/.env.device
+    description: Jalankan app petugas pasar di HP fisik (pastikan .env.device IP sesuai)
+
+  run:pasar:staging:
+    run: cd apps/app_pasar && flutter run -d linux --dart-define-from-file=$(pwd)/.env.staging
+    description: Jalankan app petugas pasar di Linux (staging server)
+
+  run:aset:
+    run: cd apps/app_aset && flutter run -d linux --dart-define-from-file=$(pwd)/.env.staging
+    description: Jalankan app petugas aset di Linux (staging server)
+
+  run:aset:local:
+    run: cd apps/app_aset && flutter run -d linux --dart-define-from-file=$(pwd)/.env.${ENV:-web}
+    description: Jalankan app petugas aset di Linux (backend lokal)
+
+  run:aset:device:
+    run: cd apps/app_aset && flutter run --dart-define-from-file=$(pwd)/.env.device
+    description: Jalankan app petugas aset di HP fisik
+
+  run:sampah:
+    run: cd apps/app_sampah && flutter run --dart-define-from-file=$(pwd)/.env.${ENV:-staging}
+    description: Jalankan app petugas sampah (default staging — pakai .env.staging di folder app)
+
+  run:sampah:local:
+    run: cd apps/app_sampah && flutter run --dart-define-from-file=$(pwd)/.env.local
+    description: Jalankan app petugas sampah (backend lokal)
+
+  run:sampah:device:
+    run: cd apps/app_sampah && flutter run --dart-define-from-file=$(pwd)/.env.device
+    description: Jalankan app petugas sampah di HP fisik
+
+
+    

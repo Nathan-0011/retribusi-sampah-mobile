@@ -1,0 +1,65 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- App Sampah Android Configuration
+         
+         REQUIRED PERMISSIONS (add jika diperlukan):
+         - android.permission.INTERNET: Untuk API calls
+         - android.permission.CAMERA: Untuk QR scanning (future)
+         - android.permission.READ_EXTERNAL_STORAGE: Untuk file uploads (future)
+         
+         PRODUCTION CHECKLIST:
+         - Add internet permission jika belum ada
+         - Add custom permissions sesuai fitur
+         - Update app label dan icon
+         - Configure deep linking untuk app shortcuts
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <application
+        android:label="app_sampah"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:enableOnBackInvokedCallback="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI.
+                 
+                 CUSTOMIZATION: Ubah LaunchTheme di values/styles.xml untuk custom app appearance
+                 saat loading. NormalTheme berlaku setelah Flutter UI loaded. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- IMPORTANT: DO NOT DELETE meta-data di bawah
+             Flutter menggunakan ini untuk auto-register semua plugins yang digunakan (FlutterSecureStorage, go_router, dll)
+             Jika dihapus, beberapa plugin tidak akan berfungsi -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    
+    <!-- Query Activities untuk Text Processing
+         Diperlukan untuk flutter plugin text processing capabilities
+         Reference: https://developer.android.com/training/package-visibility -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

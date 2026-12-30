@@ -1,0 +1,4 @@
+# melos_managed_dependency_overrides: core_auth
+dependency_overrides:
+  core_auth:
+    path: ../core_auth
