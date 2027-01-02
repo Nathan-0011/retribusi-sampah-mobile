@@ -14,7 +14,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/constants/app_routes.dart';
 import '../../../core/widgets/app_shell.dart';
-import '../../home/cubit/home_cubit.dart';
+import '../../home/view/cubit/home_cubit.dart';
 import '../../tagihan/tagihan.dart';
 import '../cubit/pembayaran_cubit.dart';
 import '../cubit/pembayaran_state.dart';
@@ -252,9 +252,7 @@ class _CashConfirmBodyState extends State<_CashConfirmBody> {
                 child: SafeArea(
                   top: false,
                   child: FilledButton.icon(
-                    onPressed: isLoading
-                        ? null
-                        : () => _handleConfirm(context),
+                    onPressed: isLoading ? null : () => _handleConfirm(context),
                     style: FilledButton.styleFrom(
                       backgroundColor: const Color(0xFF2E7D32),
                       disabledBackgroundColor: Colors.grey[300],
@@ -304,8 +302,7 @@ class _CashConfirmBodyState extends State<_CashConfirmBody> {
       context: context,
       barrierDismissible: false,
       builder: (_) => AlertDialog(
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         contentPadding: const EdgeInsets.all(24),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -342,8 +339,7 @@ class _CashConfirmBodyState extends State<_CashConfirmBody> {
             ),
             const SizedBox(height: 12),
             Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
                 color: AppColors.grabSurface,
                 borderRadius: BorderRadius.circular(8),

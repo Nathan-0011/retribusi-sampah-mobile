@@ -20,6 +20,7 @@ class ZonaTarif extends Equatable {
   final String keterangan;
   final bool isActive;
   final Color color;
+  final Map<String, dynamic> rawPayload;
 
   factory ZonaTarif.fromJson(Map<String, dynamic> json) {
     Color parsedColor = const Color(0xFF00B14F);
@@ -38,9 +39,11 @@ class ZonaTarif extends Equatable {
       keterangan: json['description'] as String? ?? '',
       isActive: json['is_active'] as bool? ?? true,
       color: parsedColor,
+      rawPayload: json,
     );
   }
 
   @override
-  List<Object?> get props => [id, code, namaZona, tarifPerBulan, isActive, rawPayload];
+  List<Object?> get props =>
+      [id, code, namaZona, tarifPerBulan, isActive, rawPayload];
 }

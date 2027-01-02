@@ -2,9 +2,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../features/komplain/data/i_komplain_repository.dart';
-import '../../../features/tagihan/data/i_tagihan_repository.dart';
-import '../../../features/tagihan/data/tagihan_model.dart';
+import '../../../komplain/data/i_komplain_repository.dart';
+import '../../../tagihan/data/i_tagihan_repository.dart';
+import '../../../tagihan/data/tagihan_model.dart';
 
 import 'home_state.dart';
 

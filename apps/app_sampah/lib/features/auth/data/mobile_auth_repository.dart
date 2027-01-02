@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'dart:math';
 
 import 'package:core_auth/core_auth.dart';
 import 'package:core_network/core_network.dart';
@@ -47,7 +47,7 @@ class MobileAuthRepository {
       : _tokenStorage = tokenStorage,
         _dio = Dio(
           BaseOptions(
-            baseUrl: AppConfig.mobileAuthBaseUrl,
+            baseUrl: AppConfig.finalMobileAuthBaseUrl,
             connectTimeout: Duration(milliseconds: AppConfig.timeoutMs),
             receiveTimeout: Duration(milliseconds: AppConfig.timeoutMs),
             headers: {
@@ -60,14 +60,21 @@ class MobileAuthRepository {
 
   final TokenStorage _tokenStorage;
   final Dio _dio;
+  String? _deviceId;
 
   Future<MobileLoginResult> login({
     required String username,
     required String password,
   }) async {
-    final deviceId = await _resolveDeviceId();
-    final platform = kIsWeb ? 'web' : 'android';
-
+    try {
+      final deviceId = await _resolveDeviceId();
+      final platform = kIsWeb ? 'web' : 'android';
+      final loginResponse = await _performStep1Login(
+        username,
+        password,
+        deviceId: deviceId,
+        platform: platform,
+      );
       // ── Extract user_type dari choices yang tersedia ──
       final userType = _extractUserType(loginResponse);
       if (userType == null) {
@@ -95,7 +102,7 @@ class MobileAuthRepository {
       throw AuthRepositoryException(
         message: 'Terjadi kesalahan: ${e.toString()}',
         statusCode: null,
-        originalException: e as Exception?,
+        originalException: e is Exception ? e : null,
       );
     }
   }
@@ -133,18 +140,22 @@ class MobileAuthRepository {
   /// STEP 1: POST /auth/api/v1/login - Get login session ID
   Future<Map<String, dynamic>> _performStep1Login(
     String username,
-    String password,
-  ) async {
+    String password, {
+    required String deviceId,
+    required String platform,
+  }) async {
     final baseUrl = _dio.options.baseUrl;
     final fullUrl = '$baseUrl/auth/api/v1/login';
     print('🔐 DEBUG: Attempting login to: $fullUrl');
     print('🔐 DEBUG: Base URL from Dio: $baseUrl');
-    
+
     final response = await _dio.post<Map<String, dynamic>>(
       '/auth/api/v1/login',
       data: {
         'username': username,
         'password': password,
+        'device_id': deviceId,
+        'platform': platform,
       },
     );
 
@@ -273,10 +284,38 @@ class MobileAuthRepository {
       throw AuthRepositoryException(
         message: 'Gagal memproses respons login: ${e.toString()}',
         statusCode: response.statusCode,
-        originalException: e as Exception?,
+        originalException: e is Exception ? e : null,
       );
     }
   }
+
+  Never _handleErrorResponse(Response<dynamic> response) {
+    final data = response.data;
+    final message =
+        data is Map<String, dynamic> ? data['message'] ?? data['error'] : null;
+    throw AuthRepositoryException(
+      message: message?.toString() ?? 'Login gagal. Periksa kredensial Anda.',
+      statusCode: response.statusCode,
+    );
+  }
+
+  AuthRepositoryException _handleDioException(DioException exception) {
+    final response = exception.response;
+    final data = response?.data;
+    final message =
+        data is Map<String, dynamic> ? data['message'] ?? data['error'] : null;
+    return AuthRepositoryException(
+      message: message?.toString() ??
+          (exception.type == DioExceptionType.connectionTimeout ||
+                  exception.type == DioExceptionType.receiveTimeout
+              ? 'Koneksi timeout. Coba lagi.'
+              : 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.'),
+      statusCode: response?.statusCode,
+      originalException: exception,
+    );
+  }
+
+  Future<String> _resolveDeviceId() async => _deviceId ??= _generateDeviceId();
 
   String _generateDeviceId() {
     const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';

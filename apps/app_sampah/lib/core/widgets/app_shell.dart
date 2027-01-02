@@ -67,7 +67,7 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: child,
-      bottomNavigationBar: _GrabBottomNavBar(
+      bottomNavigationBar: _TapatupaBottomNavBar(
         currentIndex: currentIndex,
         tabs: _tabs,
       ),
@@ -83,7 +83,7 @@ class AppShell extends StatelessWidget {
 /// - Tema hijau (Color(0xFF00B14F))
 /// - Smooth animations & shadow
 /// - Thumb-friendly untuk field officers
-class _TapatupaBottomNavBar extends StatefulWidget {
+class _TapatupaBottomNavBar extends StatelessWidget {
   const _TapatupaBottomNavBar({
     required this.currentIndex,
     required this.tabs,
@@ -135,9 +135,8 @@ class _TapatupaBottomNavBar extends StatefulWidget {
                         duration: const Duration(milliseconds: 200),
                         style: TextStyle(
                           fontSize: 11,
-                          fontWeight: isSelected
-                              ? FontWeight.w700
-                              : FontWeight.w500,
+                          fontWeight:
+                              isSelected ? FontWeight.w700 : FontWeight.w500,
                           color: isSelected
                               ? const Color(0xFF00B14F)
                               : const Color(0xFF9A9A9A),

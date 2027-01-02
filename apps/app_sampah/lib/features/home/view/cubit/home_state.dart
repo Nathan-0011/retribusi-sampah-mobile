@@ -2,7 +2,7 @@
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
-import '../../../features/komplain/data/komplain_model.dart';
+import '../../../komplain/data/komplain_model.dart';
 
 class ActivityItem extends Equatable {
   const ActivityItem({
